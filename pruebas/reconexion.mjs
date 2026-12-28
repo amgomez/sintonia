@@ -3,7 +3,7 @@
 // Arranca en el servidor (HOST, por defecto localhost) una Sintonía de prueba en el puerto 8021, con datos en /tmp/sx2 (modo ADS-B) y la GRABACION
 // (ruta allí, con su .json; p. ej. la de genera_adsb.cpp), abre la página en Firefox sin ventana, para el servidor
 // SEGUNDOS_PARADA, lo relanza y mide cuánto tarda la página en tener estado. Imprime cuándo hizo la página cada
-// `new WebSocket`. No toca el HackRF. El 14/12/2026, sin la sonda (/sonda), tras 420 s parada: ver LEEME, trampas.
+// `new WebSocket`. No toca el HackRF. El 14/12/2026, sin la sonda (/sonda), tras 420 s parada: ver README, trampas.
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

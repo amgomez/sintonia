@@ -5,7 +5,7 @@
 // una). Aquí se calculan las trazas, que son de cada navegador: la actual, la media de los últimos envíos (en potencia, no
 // en dB) y el máximo retenido, que guarda el pico de cada bin y deja ver las ráfagas que se cuelan entre pasada y pasada.
 // Arrastrar sobre el espectro acerca ese trozo.
-// Se carga antes que app.js: en el nivel superior no se usa nada de éste (por qué, en LEEME.md, «Trampas»).
+// Se carga antes que app.js: en el nivel superior no se usa nada de éste (por qué, en README.md, «Trampas»).
 
 let barridoRes = null;   // escalares del barrido (módulo barrido.resumen)
 const barrido = {

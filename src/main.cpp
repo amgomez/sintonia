@@ -1,6 +1,6 @@
 // Sintonía para Linux: receptor de FM estéreo con RDS para el HackRF One, con interfaz web.
 // Versión en C++ de la app de Mac (la implementación original en Swift), con el mismo diseño del
-// procesado; cómo está hecha, en LEEME.md.
+// procesado; cómo está hecha, en README.md.
 //
 //   sintonia [--puerto 8019] [--datos DIR] [--fichero f.cs8]    servidor web (la fuente arranca con el primer cliente)
 //   sintonia --analiza f.cs8 --fs … --fc … --f … [--banda] …     análisis sin interfaz de una grabación
