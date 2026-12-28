@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Modos de recepción — Sintonía</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="lateral">
+    <div class="marca">Sintonía</div>
+    <div class="subtitulo">Receptor SDR para HackRF One</div>
+    <a href="index.html">Inicio y arquitectura</a>
+    <a class="activo" href="modos.html">Modos de recepción</a>
+    <a href="adsb.html">ADS-B y Mode S</a>
+    <a href="dsp.html">DSP, módulos y Cadena</a>
+    <a href="protocolo.html">Protocolo y desarrollo</a>
+    <a href="pruebas.html">Pruebas y trampas</a>
+    <div class="pie">
+      <a href="../README.md">README del proyecto</a>
+    </div>
+  </nav>
+  <main>
+    <h1>Modos de recepción</h1>
+    <p>
+      El selector superior cambia el modo activo de forma común para todos los navegadores conectados.
+      En cada modo, el dial recuerda la última frecuencia sintonizada siempre que pertenezca a una de sus bandas;
+      si queda fuera, entra automáticamente en la banda por defecto.
+    </p>
+
+    <h2>Panorama (analizador de barrido, 1–6000 MHz)</h2>
+    <p>
+      Usa el barrido por firmware (<code>hackrf_init_sweep</code>) para recorrer todo el espectro del HackRF en pasos de
+      20 MHz. Mantiene un mapa completo de 1 a 6001 MHz en la barra superior y una ventana deslizante (hasta 600 MHz)
+      con tres trazas simultáneas —<strong>actual</strong>, <strong>media</strong> y <strong>máximo retenido</strong>—,
+      rotulado automático de bandas conocidas y ficha al hacer clic sobre cualquier señal con salto directo a su modo.
+    </p>
+    <figure>
+      <img src="capturas/panorama.png" alt="Panorama de 1 a 600 MHz en Sintonía">
+      <figcaption>Modo Panorama: mapa completo arriba, ventana activa con trazas actual/media/máximo, cascada y bandas detectadas.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/panorama-ficha.png" alt="Ficha de identificación de señal en Panorama">
+      <figcaption>Al hacer clic en una señal, Panorama la identifica, muestra su ancho y SNR y ofrece «Escuchar en …» o «Acercar aquí».</figcaption>
+    </figure>
+
+    <h2>FM estéreo con RDS (87,5–108 MHz)</h2>
+    <p>
+      Demodulación FM de banda ancha con filtro adaptado de canal, ecualización CMA opcional, discriminador de fase,
+      PLL estéreo en 19 kHz y decodificador RDS (PI, PS, RT y grupos). En la pestaña <strong>Escuchar</strong> muestra el
+      espectro, las escenas rápidas y la tabla en vivo de todas las emisoras dentro de la ventana; en <strong>Banda</strong>
+      expone el banco polifásico, el frontal de radiofrecuencia y la carga en tiempo real.
+    </p>
+    <figure>
+      <img src="capturas/fm-escuchar.png" alt="FM estéreo con RDS en la pestaña Escuchar">
+      <figcaption>FM (Escuchar): espectro, cascada, tabla en vivo de emisoras con PI/PS/RT/MER y mejora de voz.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/fm-banda.png" alt="FM en la pestaña Banda">
+      <figcaption>FM (Banda): detalle del banco polifásico, frontal SDR y diagnóstico en tiempo real.</figcaption>
+    </figure>
+
+    <h2>AM (aviación civil 108–137 MHz, militar UHF 225–400 MHz y onda media)</h2>
+    <p>
+      Demodulador AM genérico con detección síncrona por PLL y de envolvente, indicador de C/N y desvío de portadora.
+      Incluye <strong>sondas de actividad</strong> (Mayús+clic en el waterfall) para vigilar varias frecuencias dentro de la
+      ventana y sintonizar automáticamente la que transmita, además de edición modular por navegador.
+    </p>
+    <figure>
+      <img src="capturas/am-escuchar.png" alt="Modo AM con señal de aviación enganchada">
+      <figcaption>Modo AM: portadora enganchada por PLL, escenas rápidas, sondas y selector de módulos.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/am-editando.png" alt="Edición de módulos en AM">
+      <figcaption>Modo de edición («✎ módulos»): cada navegador decide qué bloques muestra y en qué orden.</figcaption>
+    </figure>
+
+    <h2>NFM (2 m, PMR446, 70 cm, Marina VHF) y voz digital C4FM / YSF</h2>
+    <p>
+      Organizado por bandas con acceso directo encima del waterfall. Permite activar <strong>varios canales en paralelo</strong>
+      (<code>MezcladorNFM</code> sobre banco polifásico) con silenciador independiente por canal, mezcla en mono normalizada,
+      decodificación de subtonos CTCSS y un <strong>escáner</strong> de ventana completa con listas propias y planes de serie.
+    </p>
+    <p>
+      Integra además conmutación automática (<strong>AMS</strong>) para voz digital <strong>Yaesu System Fusion (C4FM / YSF)</strong>:
+      filtro RRC (&alpha; = 0,2), muestreo fraccionario, sincronización por correlación de Pearson, FICH con Viterbi K=5,
+      Golay(24,12) y CRC-16, DCH con desblanqueo PN9 y síntesis de voz AMBE+2 / IMBE (<code>src/mbe/</code>) remuestreada a la tasa de salida.
+    </p>
+    <figure>
+      <img src="capturas/nfm-canales.png" alt="NFM en PMR446 con canales y subtonos">
+      <figcaption>NFM en PMR446: escucha paralela de canales con silenciador independiente, subtono CTCSS y marcas en el waterfall.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/nfm-escaner.png" alt="Escáner de NFM en la pestaña Receptor">
+      <figcaption>Escáner en NFM: vigilancia simultánea de toda la ventana del HackRF sobre listas de canales.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

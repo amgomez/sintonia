@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Pruebas y trampas — Sintonía</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="lateral">
+    <div class="marca">Sintonía</div>
+    <div class="subtitulo">Receptor SDR para HackRF One</div>
+    <a href="index.html">Inicio y arquitectura</a>
+    <a href="modos.html">Modos de recepción</a>
+    <a href="adsb.html">ADS-B y Mode S</a>
+    <a href="dsp.html">DSP, módulos y Cadena</a>
+    <a href="protocolo.html">Protocolo y desarrollo</a>
+    <a class="activo" href="pruebas.html">Pruebas y trampas</a>
+    <div class="pie">
+      <a href="../README.md">README del proyecto</a>
+    </div>
+  </nav>
+  <main>
+    <h1>Pruebas, rendimiento y trampas conocidas</h1>
+
+    <h2>Batería de pruebas (<code>pruebas/</code>)</h2>
+    <p>Para probar sin tocar la instancia principal ni el HackRF en vivo, arranca un servidor aislado en otro puerto y directorio:</p>
+    <pre><code>./sintonia --puerto 8021 --datos /tmp/sx --fichero pruebas/ref-16M-96.0.cs8</code></pre>
+    <ul>
+      <li><code>./sintonia --analiza pruebas/ref-16M-96.0.cs8</code> — Compara línea a línea la salida FM/RDS frente a la referencia <code>pruebas/ref-16M-96.0-mac.txt</code>.</li>
+      <li><code>python3 -I pruebas/prueba_ws.py 8021</code> — Valida el protocolo WebSocket, espectro y audio.</li>
+      <li><code>python3 -I pruebas/prueba_modulos.py 8021</code> — Comprueba la suscripción selectiva por módulos visibles.</li>
+      <li><code>python3 -I pruebas/prueba_escaner.py 8021</code> — Prueba el escáner en AM y NFM con listas sintéticas.</li>
+      <li><code>python3 -I pruebas/prueba_adsb.py 8021 15 40.4,-3.7</code> — Verifica la decodificación ADS-B y Comm-B.</li>
+      <li><code>python3 -I pruebas/prueba_barrido.py 8021 80 120 32 5 PICOS</code> y <code>prueba_maximo.py</code> — Validan el barrido y el reinicio de máximo retenido al cambiar ganancia.</li>
+      <li><code>node pruebas/captura*.mjs</code> — Automatizan Firefox headless por WebDriver BiDi para verificar sin errores de consola y sacar capturas.</li>
+    </ul>
+
+    <h2>Rendimiento medido</h2>
+    <table>
+      <thead>
+        <tr><th>Modo / escenario</th><th>Carga CPU (hilo A / hilo B)</th><th>Observaciones</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FM 16 Msps en vivo</td><td>25–58 % / 47–74 % de un núcleo</td><td>0 muestras perdidas en USB 2.0 a 480 Mb/s.</td></tr>
+        <tr><td>NFM PMR446 (16 canales a la vez a 8 Msps)</td><td>46 % hilo A</td><td>3 tonos simultáneos con ~80 dB de SNR, 13 canales silenciados.</td></tr>
+        <tr><td>NFM 70 cm (19 canales a la vez a 16 Msps)</td><td>50–62 % hilo A</td><td>0 muestras perdidas.</td></tr>
+        <tr><td>NFM + C4FM/YSF (12 canales de 2 m a la vez)</td><td>41,6 % hilo A (18,5 % monocanal)</td><td>59/59 tramas válidas, MER 27,7 dB, 0 falsos disparos en FM analógica.</td></tr>
+        <tr><td>Panorama (1–6001 MHz)</td><td>13–27 % hilo A</td><td>600 sintonías en ~0,74 s (~8 GHz/s), sin bloques malos.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Trampas conocidas</h2>
+    <ul>
+      <li><strong>Safari vs Firefox:</strong> Safari entrecorta el audio WebSocket en tiempo real; usa siempre Firefox para escuchar.</li>
+      <li><strong>USB 2.0 del HackRF One:</strong> requiere enlace limpio a 480 Mb/s. Un cable o puerto malo lo baja a 12 Mb/s y provoca cortes continuos.</li>
+      <li><strong>Onda media en Panorama:</strong> con el dipolo telescópico en interiores suele aparecer señal por fuga interna del propio HackRF, no de emisoras reales.</li>
+      <li><strong>Interferencias en 2 m:</strong> fuentes conmutadas y cargadores cercanos generan un peine de ruido en 140–150 MHz que el dipolo recoge con facilidad.</li>
+      <li><strong>Caché de Firefox en desarrollo:</strong> como la web va embebida dentro del binario, tras recompilar conviene recargar sin caché si se mantienen estilos o scripts previos.</li>
+    </ul>
+  </main>
+</body>
+</html>

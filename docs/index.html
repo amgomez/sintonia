@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Sintonía — Documentación</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="lateral">
+    <div class="marca">Sintonía</div>
+    <div class="subtitulo">Receptor SDR para HackRF One</div>
+    <a class="activo" href="index.html">Inicio y arquitectura</a>
+    <a href="modos.html">Modos de recepción</a>
+    <a href="adsb.html">ADS-B y Mode S</a>
+    <a href="dsp.html">DSP, módulos y Cadena</a>
+    <a href="protocolo.html">Protocolo y desarrollo</a>
+    <a href="pruebas.html">Pruebas y trampas</a>
+    <div class="pie">
+      <a href="../README.md">README del proyecto</a>
+    </div>
+  </nav>
+  <main>
+    <h1>Sintonía para Linux</h1>
+    <p>
+      Receptor definido por software (SDR) en C++ para el <strong>HackRF One</strong> con interfaz web en tiempo real.
+      Todo el procesado de señal se ejecuta en el servidor y la interfaz, los espectros, la cascada y el audio se sirven
+      por HTTP y WebSocket a cualquier navegador de escritorio de la red local.
+    </p>
+
+    <div class="aviso">
+      <strong>Navegador recomendado:</strong> usa <strong>Firefox</strong> para escuchar audio en tiempo real. En Safari el audio en directo puede entrecortarse.
+    </div>
+
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3><a href="modos.html">Modos de recepción</a></h3>
+        <p>Panorama (1–6000 MHz), FM estéreo con RDS, AM de aviación, FM estrecha multicanal y voz digital C4FM/YSF.</p>
+      </div>
+      <div class="tarjeta">
+        <h3><a href="adsb.html">ADS-B y Mode S</a></h3>
+        <p>Decodificación en 1090 MHz (DF17/18, DF11, Comm-B), CPR local/global y mapa vectorial u OSM.</p>
+      </div>
+      <div class="tarjeta">
+        <h3><a href="dsp.html">DSP y Cadena</a></h3>
+        <p>Biblioteca común <code>src/dsp</code>, módulos componibles por navegador y diagrama de bloques con roturas didácticas.</p>
+      </div>
+      <div class="tarjeta">
+        <h3><a href="pruebas.html">Pruebas y medidas</a></h3>
+        <p>Batería automática sin antena, comparativa con grabaciones de referencia y rendimiento medido.</p>
+      </div>
+    </div>
+
+    <h2>Compilación y dependencias</h2>
+    <p>Requisitos en Debian/Ubuntu:</p>
+    <pre><code>sudo apt install g++ make pkg-config libhackrf-dev hackrf libfftw3-dev</code></pre>
+    <p>Compilar sin instalar nada del sistema (el binario embebe toda la carpeta <code>web/</code> con <code>#embed</code> de C++23):</p>
+    <pre><code>make</code></pre>
+    <p>
+      Si <code>libhackrf</code> devuelve permiso denegado recién instalada la regla udev, asegúrate de pertenecer al grupo
+      <code>plugdev</code> y recarga udev:
+    </p>
+    <pre><code>sudo udevadm trigger --action=add --subsystem-match=usb --attr-match=idVendor=1d50</code></pre>
+
+    <h2>Uso y opciones de línea de comandos</h2>
+    <table>
+      <thead>
+        <tr><th>Orden</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>./sintonia</code></td><td>Arranca el servidor web en el puerto <code>8019</code> y abre el HackRF al conectarse el primer navegador.</td></tr>
+        <tr><td><code>./sintonia --puerto 8021</code></td><td>Escucha en otro puerto HTTP/WebSocket.</td></tr>
+        <tr><td><code>./sintonia --datos /tmp/x</code></td><td>Usa otro directorio para ajustes, bitácora, listas y grabaciones.</td></tr>
+        <tr><td><code>./sintonia --fichero f.cs8</code></td><td>Reproduce una grabación IQ <code>int8</code> entrelazada (con su <code>.json</code> adjunto) en bucle, sin usar el HackRF.</td></tr>
+        <tr><td><code>./sintonia --analiza f.cs8</code></td><td>Analiza sin interfaz web una grabación de FM de 16 Msps centrada en 96 MHz y muestra el resumen de emisoras y RDS.</td></tr>
+        <tr><td><code>./sintonia --adsb f.cs8 [--receptor lat,lon]</code></td><td>Decodifica una grabación de 1090 MHz sin servidor web.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Arquitectura del servidor</h2>
+    <ul>
+      <li><strong>Entrada en anillo (<code>src/anillo.h</code>):</strong> el callback USB del HackRF copia muestras <code>int8</code> I/Q sin bloquear y despierta al hilo de banda.</li>
+      <li><strong>Hilo A (banda):</strong> convierte a complejo flotante, aplica NCO/filtros/FFT de banda ancha según el modo activo y alimenta al hilo B.</li>
+      <li><strong>Hilo B (demodulación):</strong> en FM, AM y NFM demodula el canal (o los canales en paralelo en NFM), decodifica RDS / CTCSS / C4FM y produce el audio PCM a 48–50 kHz.</li>
+      <li><strong>Servidor web (<code>src/web.cpp</code>):</strong> HTTP + WebSocket propios (sin dependencias externas) sobre epoll/sockets POSIX. Sólo calcula y envía los módulos visibles en algún navegador conectado.</li>
+      <li><strong>Reposo automático:</strong> si se cierra el último navegador, el HackRF se detiene tras 15 s para no consumir CPU ni USB.</li>
+    </ul>
+
+    <h2>Datos persistentes (<code>datos/</code>)</h2>
+    <ul>
+      <li><code>ajustes.json</code>: frecuencia y <code>fs</code> por modo, ganancias, umbral ADS-B, rango de barrido, listas de escáner y error de reloj (<code>amPpm</code>).</li>
+      <li><code>listas.json</code>: listas personalizadas del escáner de AM y NFM.</li>
+      <li><code>bitacora.log</code> y <code>bitacora-anterior.log</code>: eventos, estadísticas por segundo y partes de carga de CPU/USB.</li>
+      <li><code>grabaciones/</code>: capturas IQ en crudo (<code>.cs8</code> + <code>.json</code>) grabadas desde la interfaz web.</li>
+    </ul>
+  </main>
+</body>
+</html>

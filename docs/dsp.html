@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>DSP, módulos y Cadena — Sintonía</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="lateral">
+    <div class="marca">Sintonía</div>
+    <div class="subtitulo">Receptor SDR para HackRF One</div>
+    <a href="index.html">Inicio y arquitectura</a>
+    <a href="modos.html">Modos de recepción</a>
+    <a href="adsb.html">ADS-B y Mode S</a>
+    <a class="activo" href="dsp.html">DSP, módulos y Cadena</a>
+    <a href="protocolo.html">Protocolo y desarrollo</a>
+    <a href="pruebas.html">Pruebas y trampas</a>
+    <div class="pie">
+      <a href="../README.md">README del proyecto</a>
+    </div>
+  </nav>
+  <main>
+    <h1>Biblioteca DSP, módulos y pestaña Cadena</h1>
+
+    <h2>Biblioteca común (<code>src/dsp/</code>)</h2>
+    <p>
+      Las primitivas compartidas por todos los modos viven en <code>src/dsp/</code>, pensadas para ser legibles y reutilizables:
+    </p>
+    <ul>
+      <li><code>nco.h/.cpp</code> — Oscilador controlado numéricamente y mezcla compleja para desplazamiento en frecuencia.</li>
+      <li><code>filtros.h/.cpp</code> — Diseño de filtros FIR paso bajo con ventana de Kaiser/Blackman y filtrado en el dominio temporal.</li>
+      <li><code>submuestreo.h/.cpp</code> — Diezmado entero y fraccionario con antialias configurable.</li>
+      <li><code>polifasico.h/.cpp</code> — Banco de filtros polifásico FFT para dividir toda la banda FM o NFM en canales simultáneos.</li>
+      <li><code>canalizador.h/.cpp</code> — Canalización fina de banda estrecha.</li>
+      <li><code>pll.h/.cpp</code> — Lazos enganchados en fase (piloto estéreo FM y portadora AM).</li>
+      <li><code>cma.h/.cpp</code> — Ecualizador ciego de módulo constante para combatir multitrayecto en FM.</li>
+      <li><code>detectores.h/.cpp</code>, <code>goertzel.h/.cpp</code> — Silenciadores, medidores de SNR/CN y detección CTCSS.</li>
+      <li><code>mejora_voz.h/.cpp</code> y <code>src/rnnoise/</code> — Reducción de ruido neuronal RNNoise para audio de voz.</li>
+    </ul>
+
+    <h2>Pestaña «Cadena» y experimentos didácticos</h2>
+    <p>
+      Cada modo expone su procesado completo como un diagrama de bloques interactivo en vertical. Al pulsar un bloque se
+      muestran su frecuencia de muestreo, respuesta en frecuencia, explicación con fórmulas MathML (<code>web/formulas.js</code>)
+      y controles para <strong>romper la cadena a propósito</strong> en memoria (al cambiar de modo vuelve a la normalidad):
+    </p>
+    <ul>
+      <li>Reducir la resolución del ADC (8 &rarr; 4 &rarr; 2 &rarr; 1 bit) y observar el suelo de ruido de cuantización y el MER.</li>
+      <li>Acortar la longitud de los filtros FIR de diezmado (1/2, 1/4, 1/8 de coeficientes).</li>
+      <li>Quitar el filtro antialias en los diezmados para provocar aliasing directo en la banda base.</li>
+      <li>Sobrediezmar (&divide;2, &divide;4, &divide;8) por debajo de la tasa de Nyquist de la señal (p. ej. perdiendo el RDS a 57 kHz).</li>
+    </ul>
+
+    <figure>
+      <img src="capturas/cadena-fm.png" alt="Pestaña Cadena en modo FM">
+      <figcaption>Pestaña Cadena en FM: diagrama vertical de bloques, ramas desplegables (RDS y estéreo) y panel con respuesta del filtro y fórmulas.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="capturas/cadena-fm-aa1.png" alt="Efecto de quitar el filtro antialias en FM">
+      <figcaption>Experimento didáctico en Cadena: desactivar el antialias del primer diezmado cae el rechazo a 0 dB, hunde el MER y rompe el RDS.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="capturas/cadena-nfm.png" alt="Pestaña Cadena en modo NFM con rama C4FM/YSF">
+      <figcaption>Cadena en NFM: incluye el camino analógico (discriminador y CTCSS) y la rama desplegable del decodificador digital C4FM/YSF.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

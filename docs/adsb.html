@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>ADS-B y Mode S — Sintonía</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <nav class="lateral">
+    <div class="marca">Sintonía</div>
+    <div class="subtitulo">Receptor SDR para HackRF One</div>
+    <a href="index.html">Inicio y arquitectura</a>
+    <a href="modos.html">Modos de recepción</a>
+    <a class="activo" href="adsb.html">ADS-B y Mode S</a>
+    <a href="dsp.html">DSP, módulos y Cadena</a>
+    <a href="protocolo.html">Protocolo y desarrollo</a>
+    <a href="pruebas.html">Pruebas y trampas</a>
+    <div class="pie">
+      <a href="../README.md">README del proyecto</a>
+    </div>
+  </nav>
+  <main>
+    <h1>ADS-B y Mode S (1090 MHz)</h1>
+    <p>
+      El modo ADS-B (<code>src/adsb.h</code> / <code>src/adsb.cpp</code>) procesa la banda de 1090 MHz para detectar el preámbulo
+      de 8 &mu;s, muestrear los pulsos PPM a 2 Mbit/s y decodificar tramas Mode S en tiempo real.
+    </p>
+
+    <h2>Tramas soportadas</h2>
+    <ul>
+      <li><strong>DF17 / DF18 (ADS-B / TIS-B):</strong> posición aérea y en superficie (CPR par/impar y local), indicativo, velocidad sobre el suelo, rumbo y ascenso/descenso, con corrección de errores de 1 bit mediante CRC-24.</li>
+      <li><strong>DF11 (All-Call):</strong> adquisición de direcciones ICAO de 24 bits.</li>
+      <li><strong>DF0 / DF4 / DF5 / DF16 / DF20 / DF21:</strong> respuestas a radar secundario con altitud, squawk y validación por paridad contra la tabla de aeronaves activas.</li>
+      <li><strong>Registros Comm-B (BDS 2,0 · 4,0 · 5,0 · 6,0):</strong> identificación, altitud seleccionada en MCP/FCU, rumbo/velocidad verdaderos y tasa de giro/Mach.</li>
+    </ul>
+
+    <h2>Privacidad de la ubicación del receptor</h2>
+    <p>
+      La posición del receptor se introduce opcionalmente en el diálogo <strong>«receptor…»</strong> del mapa y se guarda
+      <strong>únicamente en el <code>localStorage</code> de cada navegador</strong>. Al conectar, el navegador la envía al servidor
+      en memoria para resolver el CPR local (imprescindible para aeronaves en tierra) y calcular distancia y rumbo desde la estación;
+      ningún fichero del servidor la almacena en disco.
+    </p>
+
+    <figure>
+      <img src="capturas/adsb-mapa.png" alt="Mapa vectorial ADS-B con aeronaves y tabla de tráfico">
+      <figcaption>Vista principal de ADS-B: mapa vectorial integrado (contornos de Natural Earth embebidos) y tabla de tráfico con detalle del avión elegido.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="capturas/adsb-osm.png" alt="Mapa ADS-B con teselas de OpenStreetMap">
+      <figcaption>Conmutador de fondo a teselas de OpenStreetMap manteniendo las trazas, círculos de distancia y etiquetas en tiempo real.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="capturas/adsb-mensajes.png" alt="Inspección de mensajes Mode S y Comm-B">
+      <figcaption>Módulo de mensajes decodificados: tramas DF17, DF11 y registros Comm-B en vivo.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="capturas/adsb-senal.png" alt="Módulo de señal de pulsos ADS-B en 1090 MHz">
+      <figcaption>Diagnóstico de señal en 1090 MHz: candidatos por preámbulo, tasa de CRC válidos, corregidos de 1 bit y espectro.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>
