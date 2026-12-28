@@ -1,0 +1,7 @@
+# Lo que se rehace con make
+obj/
+/sintonia
+# Ajustes, bitácora y grabaciones de cada máquina
+datos/
+# Grabaciones de IQ (la de referencia ocupa 320 MB): se quedan fuera de git
+pruebas/*.cs8

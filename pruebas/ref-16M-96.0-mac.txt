@@ -1,0 +1,45 @@
+fs 16.000 Msps · centro 96.000 MHz · emisora 92.000 MHz (desplazamiento -4000 kHz) · canal 246.2 kHz · D1 13
+Banco polifásico: M=160 canales, D=80, K=10 (L=1600), canal a 200 kHz, prototipo 80/120 kHz, 65 dB
+Suelo -53.6 dB; 24 emisoras: 89.8 90.1 90.7 91.1 91.4 91.7 92.0 92.5 92.8 93.5 93.9 95.1 95.4 95.8 96.1 96.4 96.8 97.1 97.4 98.2 98.5 99.5 100.1 101.5
+t= 1.0 ADC  82/128 IRR 51.1→61.6 dB · CMA J 0.011→0.006 · piloto ● 11.1% 18999.657 Hz coh 1.00 jit  1.8° · Δf   +867 Hz ( -9.4 ppm) · RDS ✓ BLER   0% MER  9.7 dB Costas 0.89 bif 1.75 2375.086 Hz fase/3θ -46.1° · PS «ONDACERO» PI E2EE
+t= 2.0 ADC  79/128 IRR 54.6→66.2 dB · CMA J 0.004→0.001 · piloto ● 11.1% 18999.592 Hz coh 1.00 jit  1.3° · Δf   +972 Hz (-10.6 ppm) · RDS ✓ BLER   0% MER  9.5 dB Costas 0.89 bif 1.53 2375.015 Hz fase/3θ -45.3° · PS «ONDACERO» PI E2EE
+t= 3.0 ADC  80/128 IRR 52.1→63.8 dB · CMA J 0.005→0.001 · piloto ● 11.2% 18999.529 Hz coh 1.00 jit  1.0° · Δf   +948 Hz (-10.3 ppm) · RDS ✓ BLER   0% MER  9.1 dB Costas 0.90 bif 1.47 2374.986 Hz fase/3θ -45.9° · PS «ONDACERO» PI E2EE
+t= 4.0 ADC  82/128 IRR 53.3→79.9 dB · CMA J 0.005→0.001 · piloto ● 11.1% 18999.529 Hz coh 1.00 jit  0.9° · Δf   +926 Hz (-10.1 ppm) · RDS ✓ BLER   0% MER  8.7 dB Costas 0.87 bif 1.71 2374.976 Hz fase/3θ -45.5° · PS «ONDACERO» PI E2EE
+t= 5.0 ADC  81/128 IRR 52.9→60.7 dB · CMA J 0.005→0.001 · piloto ● 11.1% 18999.529 Hz coh 1.00 jit  0.2° · Δf   +919 Hz (-10.0 ppm) · RDS ✓ BLER   0% MER  8.6 dB Costas 0.87 bif 1.67 2374.969 Hz fase/3θ -46.2° · PS «ONDACERO» PI E2EE
+t= 6.0 ADC  78/128 IRR 51.5→82.3 dB · CMA J 0.004→0.001 · piloto ● 11.1% 18999.529 Hz coh 1.00 jit  0.2° · Δf   +980 Hz (-10.6 ppm) · RDS ✓ BLER   0% MER  8.2 dB Costas 0.86 bif 1.86 2374.966 Hz fase/3θ -46.6° · PS «ONDACERO» PI E2EE
+t= 7.0 ADC  80/128 IRR 48.7→61.3 dB · CMA J 0.003→0.001 · piloto ● 11.2% 18999.529 Hz coh 1.00 jit  0.2° · Δf   +964 Hz (-10.5 ppm) · RDS ✓ BLER   0% MER  7.8 dB Costas 0.83 bif 1.86 2374.961 Hz fase/3θ -47.0° · PS «ONDACERO» PI E2EE
+t= 8.0 ADC  78/128 IRR 48.3→62.3 dB · CMA J 0.004→0.001 · piloto ● 11.1% 18999.529 Hz coh 1.00 jit  0.2° · Δf   +998 Hz (-10.8 ppm) · RDS ✓ BLER   0% MER  8.2 dB Costas 0.85 bif 1.66 2374.957 Hz fase/3θ -45.5° · PS «ONDACERO» PI E2EE
+t= 9.0 ADC  80/128 IRR 56.4→63.8 dB · CMA J 0.004→0.001 · piloto ● 11.1% 18999.529 Hz coh 1.00 jit  0.2° · Δf  +1010 Hz (-11.0 ppm) · RDS ✓ BLER   0% MER  8.0 dB Costas 0.84 bif 1.55 2374.940 Hz fase/3θ -45.7° · PS «ONDACERO» PI E2EE
+
+10.0 s de señal en 7.2 s (×1.4).  Cadena de la emisora: 38 % del tiempo real; banco: 21 %; monitores (24, en paralelo): 10 %
+Banco: trasposición 2.8 %, ramas 2.9 %, trasposición 2 5.0 %, DFT 8.5 %
+Grupos: 0A×88 2A×25
+Bloques: 453, buenos 452, corregidos 1 (1 bits)
+RT completo: «Onda Cero Granada 92.0»
+AF: 88.6 88.7 89.7 90.8 90.9 91.3 92.0 93.5 96.3 99.0 102.2 106.1
+
+Emisoras de la banda (banco polifásico):
+    89.8 MHz  -31.7 dB  estéreo RDS  PI E333 BLER   0% MER   7.1 dB Δf  +987 Hz (-11.0 ppm) piloto 19000.023 Hz fase/3θ  +61.6°  «R.A.I.» 
+    90.1 MHz  -34.6 dB  estéreo RDS  PI E1CC BLER   0% MER   3.6 dB Δf  +677 Hz ( -7.5 ppm) piloto 18999.910 Hz fase/3θ  -68.2°  «R Maria» 
+    90.7 MHz  -21.8 dB  estéreo RDS  PI E2DA BLER   0% MER   8.3 dB Δf  +842 Hz ( -9.3 ppm) piloto 18999.889 Hz fase/3θ   -4.1°  «MELODIA» · MELODIA FM Granada 90.7
+    91.1 MHz  -35.5 dB  estéreo RDS  PI E212 BLER   0% MER   4.3 dB Δf  +941 Hz (-10.3 ppm) piloto 19000.191 Hz fase/3θ  +70.4°  «RNE-CLAS» · Con jóvenes músicos y para músicos jóvenes
+    91.4 MHz  -45.6 dB  estéreo      PI ---- BLER 100% MER  -2.3 dB Δf  +634 Hz ( -6.9 ppm) piloto 19000.146 Hz fase/3θ   +4.9°  «» 
+    91.7 MHz  -32.1 dB  estéreo RDS  PI E081 BLER   0% MER   5.4 dB Δf +1090 Hz (-11.9 ppm) piloto 18999.552 Hz fase/3θ  -67.7°  «R. VIDA» 
+    92.0 MHz  -20.3 dB  estéreo RDS  PI E2EE BLER   0% MER   7.4 dB Δf  +985 Hz (-10.7 ppm) piloto 18999.529 Hz fase/3θ  -45.7°  «ONDACERO» · Onda Cero Granada 92.0
+    92.5 MHz  -29.8 dB  estéreo RDS  PI 1067 BLER   0% MER   7.6 dB Δf  +975 Hz (-10.5 ppm) piloto 19000.243 Hz fase/3θ   +1.0°  «FUTURA» · 92.5 FM GRANADA
+    92.8 MHz  -39.5 dB  estéreo RDS  PI E237 BLER  28% MER   0.6 dB Δf +1148 Hz (-12.4 ppm) piloto 19001.157 Hz fase/3θ  -66.5°  «DIAL» 
+    93.5 MHz  -39.5 dB  mono    RDS  PI E256 BLER   0% MER   6.7 dB Δf +1440 Hz (-15.4 ppm) piloto 18996.450 Hz fase/3θ    —    «ECONOMIA» · La Radio Economica de Granada
+    93.9 MHz  -38.1 dB  estéreo RDS  PI E213 BLER   0% MER   3.6 dB Δf +1007 Hz (-10.7 ppm) piloto 19000.191 Hz fase/3θ  +44.5°  «Radio 3» · ratu
+    95.1 MHz  -39.0 dB  estéreo RDS  PI E2FD BLER   0% MER   4.3 dB Δf  +958 Hz (-10.1 ppm) piloto 19000.666 Hz fase/3θ  +66.6°  «ACTIVATE» · www.activatefm.es
+    95.4 MHz  -39.3 dB  estéreo RDS  PI E235 BLER  10% MER   1.8 dB Δf +1076 Hz (-11.3 ppm) piloto 19000.193 Hz fase/3θ  +58.8°  «» · GRUPO RADIO ARANADA    GRUPO RADIO GRANADA
+    95.8 MHz  -32.7 dB  estéreo RDS  PI E238 BLER   0% MER  17.4 dB Δf +1075 Hz (-11.2 ppm) piloto 19000.112 Hz fase/3θ  -53.7°  «Radiole» · Radiole
+    96.1 MHz  -38.5 dB  estéreo RDS  PI EE25 BLER   0% MER   2.5 dB Δf  +967 Hz (-10.1 ppm) piloto 18998.986 Hz fase/3θ  +27.3°  «GOZADERA» · La autentica radio del reggaeton
+    96.4 MHz  -42.7 dB  estéreo RDS  PI E212 BLER  24% MER   0.5 dB Δf  +975 Hz (-10.1 ppm) piloto 18999.839 Hz fase/3θ  +81.1°  «» · os jóvenesÃ@
+    96.8 MHz  -45.3 dB  estéreo RDS  PI E241 BLER  62% MER  -1.2 dB Δf  +570 Hz ( -5.9 ppm) piloto 19000.425 Hz fase/3θ   +9.1°  «» · MÚS
+    97.1 MHz  -39.9 dB  estéreo RDS  PI E339 BLER  69% MER  -0.5 dB Δf  +287 Hz ( -3.0 ppm) piloto 18999.963 Hz fase/3θ  -59.0°  «» 
+    97.4 MHz  -23.1 dB  estéreo      PI ---- BLER 100% MER  -0.4 dB Δf +1191 Hz (-12.2 ppm) piloto 18999.306 Hz fase/3θ  +15.2°  «» 
+    98.2 MHz  -39.4 dB  estéreo RDS  PI E982 BLER  26% MER   4.2 dB Δf   +38 Hz ( -0.4 ppm) piloto 19000.353 Hz fase/3θ  -80.7°  «» 
+    98.5 MHz  -39.1 dB  estéreo RDS  PI E915 BLER   4% MER   2.8 dB Δf +1040 Hz (-10.6 ppm) piloto 18999.823 Hz fase/3θ   +1.8°  «RNE 5-GR» 
+    99.5 MHz  -18.3 dB  estéreo RDS  PI E2ED BLER   0% MER   6.7 dB Δf +1619 Hz (-16.3 ppm) piloto 19000.352 Hz fase/3θ  -56.1°  «EUROPAFM» · Europa FM Granada 99.5
+   100.1 MHz  -31.3 dB  estéreo RDS  PI A900 BLER   1% MER   7.0 dB Δf  -266 Hz ( +2.7 ppm) piloto 19000.132 Hz fase/3θ  +25.5°  «CLAVELFM» · ANUNCIATE TLF 641 28 14 23
+   101.5 MHz  -34.5 dB  estéreo      PI ---- BLER  90% MER  -4.5 dB Δf  -110 Hz ( +1.1 ppm) piloto 19000.071 Hz fase/3θ  -21.0°  «» 

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sintonía</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="ayudas.js" defer></script>
+<script src="mapa.js" defer></script>
+<script src="adsb.js" defer></script>
+<script src="escuchar.js" defer></script>
+<script src="barrido.js" defer></script>
+<script src="formulas.js" defer></script>
+<script src="cadena.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header id="barra">
+  <div class="fila">
+    <div class="segmentos modo" id="segModo">
+      <button data-modo="barrido" data-ayuda="modo.barrido">Panorama</button><button data-modo="fm" data-ayuda="modo.fm">FM</button><button data-modo="am" data-ayuda="modo.am">AM</button><button data-modo="nfm" data-ayuda="modo.nfm">NFM</button><button data-modo="adsb" data-ayuda="modo.adsb">ADS-B</button>
+    </div>
+    <div class="dial">
+      <button id="bMenos" class="plano noADSB noBarrido" data-ayuda="dial.paso">‹</button>
+      <span id="tFrec" class="num" data-ayuda="dial">—</span><span class="ud" id="tUd">MHz</span>
+      <button id="bMas" class="plano noADSB noBarrido" data-ayuda="dial.paso">›</button>
+    </div>
+    <span id="tBanda" class="secundario" data-ayuda="banda"></span>
+    <span id="tDipolo" class="secundario noBarrido" data-ayuda="dipolo"></span>
+    <select id="selPaso" class="soloEstrecho" data-ayuda="paso"></select>
+    <span id="tPS" class="num soloFM" data-ayuda="fm.ps">········</span>
+    <span class="indicador soloFM" data-ayuda="fm.estereo"><span class="luz" id="luzEstereo"></span>estéreo</span>
+    <span class="indicador soloFM" data-ayuda="fm.rds"><span class="luz" id="luzRDS"></span>RDS</span>
+    <span class="indicador soloAM" data-ayuda="am.portadora"><span class="luz" id="luzPortadora"></span>portadora</span>
+    <span id="tDetector" class="soloAM secundario" data-ayuda="am.detector">—</span>
+    <span class="indicador soloNFM" data-ayuda="nfm.abierto"><span class="luz" id="luzAbierto"></span>abierto</span>
+    <span id="tSubtono" class="soloNFM secundario" data-ayuda="nfm.subtono">—</span>
+    <button id="bC4FMBadge" class="plano soloNFM badgeC4FM" hidden data-ayuda="nfm.c4fm.badge"></button>
+    <span id="tAviones" class="soloADSB" data-ayuda="adsb.aviones">—</span>
+    <span id="tMsgs" class="soloADSB secundario" data-ayuda="adsb.mensajesS">—</span>
+    <span id="tPasada" class="soloBarrido secundario" data-ayuda="barrido.pasada">—</span>
+    <span id="tNivel" class="num secundario noBarrido" data-ayuda="nivel">— dBFS</span>
+    <span class="hueco"></span>
+    <button id="bAudio" class="plano noBarrido" data-ayuda="audio">▶ Escuchar</button>
+    <input type="range" id="volumen" class="noBarrido" min="0" max="1" step="0.01" value="0.7" data-ayuda="volumen">
+  </div>
+  <div class="fila aparato">
+    <div class="fuente">
+      <button id="bFuente" class="plano" data-ayuda="fuente"><span class="luz" id="luzFuente"></span><span id="tFuente">Sin conexión</span><span class="flecha">▾</span></button>
+      <div id="menuFuente" class="menu" hidden>
+        <button data-accion="hackrf">HackRF One</button>
+        <button data-accion="grabaciones">Abrir grabación…</button>
+        <hr>
+        <button data-accion="parar">Parar</button>
+      </div>
+    </div>
+    <select id="selFs" class="noBarrido" data-ayuda="fs"></select>
+    <div id="ganancias">
+      <span class="etq" data-ayuda="lna">LNA</span><select id="selLNA" data-ayuda="lna"></select>
+      <span class="etq" data-ayuda="vga">VGA</span><button id="vgaMenos" class="paso">−</button><span id="tVGA" class="num" data-ayuda="vga">—</span><button id="vgaMas" class="paso">+</button>
+      <label data-ayuda="amp"><input type="checkbox" id="chkAmp"> amp</label>
+      <label data-ayuda="auto"><input type="checkbox" id="chkAuto"> auto</label>
+    </div>
+    <span id="tADC" data-ayuda="adc"></span>
+    <span id="avisoUSB" hidden data-ayuda="usb">⚠ huecos USB</span>
+    <span class="hueco"></span>
+    <button id="bGrabar" class="plano noBarrido" data-ayuda="grabar"><span id="iGrabar">⏺</span> <span id="tGrabar">Grabar IQ</span></button>
+  </div>
+</header>
+
+<div id="aviso" hidden>
+  <span class="icono">⚠</span><span id="tAviso"></span><span class="hueco"></span>
+  <button id="bReintentar">Reintentar con el HackRF</button>
+  <button id="bAbrir">Abrir grabación…</button>
+</div>
+
+<div id="barraBandas" class="soloNFM">
+  <span class="etq" data-ayuda="nfm.bandas">Banda</span>
+  <div class="segmentos bandas" id="segBanda" data-ayuda="nfm.bandas"></div>
+  <span id="tResumenBanda" class="secundario"></span>
+</div>
+
+<section id="panelRF"><canvas id="cRF"></canvas><div id="ficha" hidden></div>
+  <button id="bVigilarSondas" class="soloAM interruptor" data-ayuda="sondas.vigilar">▶ Vigilar</button>
+  <div id="mandosBarrido" class="noADSB">
+    <button data-b-zoom="2" data-ayuda="rf.alejar"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4.3" y1="6.5" x2="8.7" y2="6.5" stroke="currentColor" stroke-width="1.4"/></svg></button><button data-b-zoom="0.5" data-ayuda="rf.acercar"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10" y1="10" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4.3" y1="6.5" x2="8.7" y2="6.5" stroke="currentColor" stroke-width="1.4"/><line x1="6.5" y1="4.3" x2="6.5" y2="8.7" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    <button data-b-mover="-0.5" data-ayuda="rf.mover">◀</button><button data-b-mover="0.5" data-ayuda="rf.mover">▶</button>
+    <button id="bCentrarBanda" class="noBarrido" data-ayuda="rf.centrar" aria-label="Centrar banda"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 0.8V4 M8 12V15.2 M0.8 8H4 M12 8H15.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg></button>
+  </div></section>
+
+<nav>
+  <div class="segmentos" id="segVistas" data-ayuda="vistas"></div>
+  <button id="bEditar" class="plano" data-ayuda="editar">✎ módulos</button>
+  <span class="edicionNav">
+    <select id="selAnadir" data-ayuda="anadir"></select>
+    <button id="bRestablecer" class="plano" data-ayuda="restablecer">restablecer</button>
+  </span>
+  <span class="hueco"></span>
+  <span class="ayuda" id="tAyuda"></span>
+</nav>
+
+<main id="vista" class="rejilla"></main>
+
+<div id="ayudaFlotante" hidden></div>
+
+<div id="cambiando" class="dialogo" hidden>
+  <div class="caja aviso"><span id="tCambiando">Cambiando de modo…</span></div>
+</div>
+
+<div id="dlgListas" class="dialogo" hidden>
+  <div class="caja listas">
+    <div class="cab"><span class="titulo">Listas de canales del escáner</span><span class="hueco"></span><button id="bCerrarListas" class="plano">✕</button></div>
+    <div class="fila"><select id="selListaEd"></select><span id="tListaInfo" class="secundario"></span></div>
+    <textarea id="txtLista" spellcheck="false"></textarea>
+    <p class="nota">Una línea cada cosa, en MHz: <code>446.00625 PMR 1</code> es un canal con su nombre y <code>118.000-136.975/25</code> un rango con su paso en kHz (<code>8.333</code> para la rejilla de 8,33). Lo que sigue a <code>#</code> es un comentario. Las de serie no se cambian: se guardan con otro nombre.</p>
+    <div class="fila"><input id="nomLista" placeholder="nombre de la lista" maxlength="60"><button id="bGuardarLista">Guardar</button><button id="bBorrarLista">Borrar</button><span id="tListaError" class="aviso"></span></div>
+  </div>
+</div>
+
+<div id="dlgReceptor" class="dialogo" hidden>
+  <div class="caja receptor">
+    <div class="cab"><span class="titulo">Posición del receptor</span><span class="hueco"></span><button id="bCerrarRec" class="plano">✕</button></div>
+    <div class="fila"><label>latitud <input id="recLat" placeholder="40.4168" spellcheck="false"></label><label>longitud <input id="recLon" placeholder="-3.7038" spellcheck="false"></label></div>
+    <p class="nota">En grados con decimales; el oeste, con signo menos. Se guarda sólo en este navegador. El servidor la recibe al conectar y la usa en memoria para resolver las posiciones de los aviones en tierra y como referencia de la CPR; no la escribe en ningún fichero. Las distancias y los círculos del mapa se calculan en el navegador.</p>
+    <div class="fila"><button id="bGuardarRec">Guardar</button><button id="bBorrarRec">Borrar</button><span id="tRecError" class="aviso"></span></div>
+  </div>
+</div>
+
+<div id="dlgGrabaciones" class="dialogo" hidden>
+  <div class="caja">
+    <div class="cab"><span class="titulo">Grabaciones del servidor</span><span class="hueco"></span><button id="bCerrarDlg" class="plano">✕</button></div>
+    <div id="listaGrabaciones"></div>
+  </div>
+</div>
+</body>
+</html>
