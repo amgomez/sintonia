@@ -36,11 +36,11 @@ Abre `http://localhost:8019/` (o la IP del servidor) en **Firefox** (en Safari e
 
 ## Documentación
 
-La documentación completa, con capturas de cada modo y detalle técnico, está en [`docs/`](docs/index.html):
+La documentación completa, con capturas de cada modo y detalle técnico, está publicada en **[amgomez.github.io/sintonia](https://amgomez.github.io/sintonia/)**:
 
-- [Inicio, compilación y arquitectura](docs/index.html)
-- [Modos de recepción (Panorama, FM, AM, NFM y C4FM/YSF)](docs/modos.html)
-- [ADS-B y Mode S](docs/adsb.html)
-- [Biblioteca DSP, módulos y pestaña Cadena](docs/dsp.html)
-- [Protocolo WebSocket y desarrollo](docs/protocolo.html)
-- [Pruebas, rendimiento y trampas conocidas](docs/pruebas.html)
+- [Inicio, compilación y arquitectura](https://amgomez.github.io/sintonia/index.html)
+- [Modos de recepción (Panorama, FM, AM, NFM y C4FM/YSF)](https://amgomez.github.io/sintonia/modos.html)
+- [ADS-B y Mode S](https://amgomez.github.io/sintonia/adsb.html)
+- [Biblioteca DSP, módulos y pestaña Cadena](https://amgomez.github.io/sintonia/dsp.html)
+- [Protocolo WebSocket y desarrollo](https://amgomez.github.io/sintonia/protocolo.html)
+- [Pruebas, rendimiento y trampas conocidas](https://amgomez.github.io/sintonia/pruebas.html)
